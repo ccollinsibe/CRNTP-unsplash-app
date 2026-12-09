@@ -1,0 +1,19 @@
+import { useGlobalContext } from "./Context";
+import {BsFillSunFill, BsFillMoonStarsFill} from "react-icons/bs"
+
+const ThemeToggle = () => {
+    const {isDarkTheme, toggleDarkTheme} = useGlobalContext();
+    return (
+        <section className='toggle-container'>
+            <button className='dark-toggle' onClick={toggleDarkTheme}>
+                {isDarkTheme ? (
+                    <BsFillSunFill className='toggle-icon'/>
+                ):(
+                    <BsFillMoonStarsFill className='toggle-icon'/>
+                )}
+            </button>
+        </section>
+    )
+}
+
+export default ThemeToggle
